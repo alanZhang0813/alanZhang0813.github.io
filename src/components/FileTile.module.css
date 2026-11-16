@@ -21,6 +21,6 @@
     background: white;
     outline: 1px solid black;
 }
-.selected {
-    background: #3881ff;
+.tile.selected {
+    background: #e8f0fe;
 }

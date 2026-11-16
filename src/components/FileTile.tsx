@@ -30,6 +30,7 @@ export const FileTile = ({
     <Link
       className={selected ? `${styles.tile} ${styles.selected}` : styles.tile}
       href={href}
+      data-tile
       style={{
         width: "150px",
         height: "100px",
@@ -42,6 +43,7 @@ export const FileTile = ({
       }}
       onClick={(e) => {
         e.preventDefault();
+        e.stopPropagation();
         onSelect();
       }}
       onDoubleClick={onDoubleClick}

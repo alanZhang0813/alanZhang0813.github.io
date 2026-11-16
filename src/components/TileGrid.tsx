@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FileTile } from "./FileTile";
 import type { File } from "../types/File";
 
@@ -10,6 +10,18 @@ export const TileGrid = ({
   items: { name: string; type: File["type"] | "folder"; href: string }[];
 }) => {
   const [selectedName, setSelectedName] = useState<string | null>(null);
+  useEffect(() => {
+    const handleGlobalClick = (e: MouseEvent) => {
+      if (!(e.target as Element).closest("[data-tile]")) {
+        setSelectedName(null);
+      }
+    };
+
+    document.addEventListener("click", handleGlobalClick);
+    return () => {
+      document.removeEventListener("click", handleGlobalClick);
+    };
+  }, []);
 
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
