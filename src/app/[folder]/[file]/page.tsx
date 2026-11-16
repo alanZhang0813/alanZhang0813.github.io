@@ -1,22 +1,25 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  folders,
+  root,
   slugify,
   findFolder,
   findFile,
-  folderHref,
+  itemHref,
 } from "../../../lib/folders";
+import { Folder } from "../../../types/Folder";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return folders.flatMap((folder) =>
-    folder.children.map((file) => ({
-      folder: slugify(folder.name),
-      file: slugify(file.name),
-    })),
-  );
+  return root.children
+    .filter((f): f is Folder => f.type === "folder")
+    .flatMap((folder) =>
+      folder.children.map((file) => ({
+        folder: slugify(folder.name),
+        file: slugify(file.name),
+      })),
+    );
 }
 
 export default async function FilePage({
@@ -26,12 +29,13 @@ export default async function FilePage({
 }) {
   const { folder: folderSlug, file: fileSlug } = await params;
   const folder = findFolder(folderSlug);
-  const file = folder && findFile(folder, fileSlug);
+  const file =
+    folder && folder?.type === "folder" && findFile(folder, fileSlug);
   if (!folder || !file) notFound();
 
   return (
     <main style={{ padding: "20px" }}>
-      <Link href={folderHref(folder)}>← {folder.name}</Link>
+      <Link href={itemHref(folder)}>← {folder.name}</Link>
       <h1>{file.name}</h1>
       {(() => {
         switch (file.type) {

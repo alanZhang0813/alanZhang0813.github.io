@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FileTile } from "../../components/FileTile";
-import { folders, slugify, findFolder, fileHref } from "../../lib/folders";
+import { root, slugify, findFolder, itemHref } from "../../lib/folders";
+import { TileGrid } from "../../components/TileGrid";
+import { Folder } from "../../types/Folder";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return folders.map((f) => ({ folder: slugify(f.name) }));
+  return root.children
+    .filter((f): f is Folder => f.type === "folder")
+    .map((f) => ({ folder: slugify(f.name) }));
 }
 
 export default async function FolderPage({
@@ -16,21 +19,20 @@ export default async function FolderPage({
 }) {
   const { folder: slug } = await params;
   const folder = findFolder(slug);
-  if (!folder) notFound();
+  if (!folder || folder.type !== "folder") notFound();
 
   return (
     <main style={{ padding: "20px" }}>
       <Link href="/">← Home</Link>
       <h1>{folder.name}</h1>
       <div style={{ display: "flex", flexWrap: "wrap" }}>
-        {folder.children.map((file) => (
-          <FileTile
-            key={file.name}
-            name={file.name}
-            type={file.type}
-            href={fileHref(folder, file.name)}
-          />
-        ))}
+        <TileGrid
+          items={folder.children.map((file) => ({
+            name: file.name,
+            type: file.type,
+            href: itemHref(file, folder),
+          }))}
+        />
       </div>
     </main>
   );
