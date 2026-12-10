@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { File } from "../types/File";
 import { Folder } from "../types/Folder";
 import { icons } from "../lib/icons";
+import { PixelIcon } from "./PixelIcon";
 import styles from "./FileTile.module.css";
 import { useRouter } from "next/navigation";
 
@@ -39,7 +40,6 @@ export const FileTile = ({
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        color: "inherit",
         textDecoration: "none",
       }}
       onClick={(e) => {
@@ -49,7 +49,7 @@ export const FileTile = ({
       }}
       onDoubleClick={onDoubleClick}
     >
-      <span style={{ fontSize: "64px" }}>{icons[type] ?? "📄"}</span>
+      <PixelIcon rows={icons[type] ?? icons.text} />
       <span style={{ fontSize: "10px", whiteSpace: "nowrap" }}>{name}</span>
     </Link>
   );

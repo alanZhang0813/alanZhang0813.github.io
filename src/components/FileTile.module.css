@@ -1,10 +1,15 @@
 .tile {
     position: relative;
-    transition: background 0.5s;
+    border: 2px solid transparent;
+    box-sizing: border-box;
+    color: inherit;
 }
 .tile:hover {
-    background: #e8f0fe;
+    background: var(--gb-light);
+    border-color: var(--gb-dark);
 }
 .tile.selected {
-    background: #bdd5ff;
+    background: var(--gb-dark);
+    border-color: var(--gb-darkest);
+    color: var(--gb-lightest);
 }
