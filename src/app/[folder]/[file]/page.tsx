@@ -1,12 +1,11 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   root,
   slugify,
   findFolder,
   findFile,
-  itemHref,
 } from "../../../lib/folders";
+import { BackLink } from "../../../components/BackLink";
 import { Folder } from "../../../types/Folder";
 
 export const dynamicParams = false;
@@ -35,7 +34,7 @@ export default async function FilePage({
 
   return (
     <main style={{ padding: "20px" }}>
-      <Link href={itemHref(folder)}>← {folder.name}</Link>
+      <BackLink />
       <h1>{file.name}</h1>
       {(() => {
         switch (file.type) {

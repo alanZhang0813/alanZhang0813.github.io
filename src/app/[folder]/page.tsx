@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { root, slugify, findFolder, itemHref } from "../../lib/folders";
 import { TileGrid } from "../../components/TileGrid";
+import { BackLink } from "../../components/BackLink";
 import { Folder } from "../../types/Folder";
 
 export const dynamicParams = false;
@@ -23,7 +23,7 @@ export default async function FolderPage({
 
   return (
     <main style={{ padding: "20px" }}>
-      <Link href="/">← Home</Link>
+      <BackLink />
       <h1>{folder.name}</h1>
       <div style={{ display: "flex", flexWrap: "wrap" }}>
         <TileGrid
