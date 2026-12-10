@@ -5,7 +5,6 @@ export default function HomeScreenPage() {
   return (
     <main style={{ padding: "20px" }}>
       <h1>Welcome to Alan Zhang's Website!</h1>
-      <h2>Folders</h2>
       <TileGrid
         items={root.children.map((c) => ({
           name: c.name,
