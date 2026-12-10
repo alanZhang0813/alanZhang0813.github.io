@@ -32,8 +32,9 @@ export const FileTile = ({
       href={href}
       data-tile
       style={{
-        width: "150px",
+        minWidth: "150px",
         height: "100px",
+        textAlign: "center",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -49,7 +50,7 @@ export const FileTile = ({
       onDoubleClick={onDoubleClick}
     >
       <span style={{ fontSize: "64px" }}>{icons[type] ?? "📄"}</span>
-      <span>{name}</span>
+      <span style={{ fontSize: "10px", whiteSpace: "nowrap" }}>{name}</span>
     </Link>
   );
 };
