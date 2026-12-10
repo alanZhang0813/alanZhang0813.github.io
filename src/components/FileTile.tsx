@@ -50,7 +50,6 @@ export const FileTile = ({
     >
       <span style={{ fontSize: "64px" }}>{icons[type] ?? "📄"}</span>
       <span>{name}</span>
-      <span className={styles.preview}>{name}</span>
     </Link>
   );
 };
