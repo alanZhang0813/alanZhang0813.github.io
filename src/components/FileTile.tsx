@@ -24,7 +24,11 @@ export const FileTile = ({
   const router = useRouter();
 
   const onDoubleClick = () => {
-    router.push(href);
+    if (type === "pdf" || type === "link") {
+      window.open(href, "_blank", "noopener");
+    } else {
+      router.push(href);
+    }
   };
 
   return (
