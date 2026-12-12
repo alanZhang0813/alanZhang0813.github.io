@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { File } from "../types/File";
-import { Folder } from "../types/Folder";
+import type { Folder } from "../types/Folder";
 import { icons } from "../lib/icons";
 import { PixelIcon } from "./PixelIcon";
 import styles from "./FileTile.module.css";
