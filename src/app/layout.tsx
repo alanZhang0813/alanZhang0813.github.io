@@ -4,7 +4,8 @@ import { Window } from "../components/Window";
 import "./globals.css";
 
 export const metadata = {
-  title: "Alan Zhang",
+  title: "C:\\ALAN",
+  description: "Alan Zhang's site",
 };
 
 const pixel = Press_Start_2P({ weight: "400", subsets: ["latin"] });
