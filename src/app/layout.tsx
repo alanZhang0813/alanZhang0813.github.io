@@ -5,7 +5,6 @@ import "./globals.css";
 
 export const metadata = {
   title: "Alan Zhang",
-  description: "Personal website",
 };
 
 const pixel = Press_Start_2P({ weight: "400", subsets: ["latin"] });
