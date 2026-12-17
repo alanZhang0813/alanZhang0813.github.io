@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Press_Start_2P } from "next/font/google";
 import { Window } from "../components/Window";
+import { WindowManagerProvider } from "../components/WindowManager";
 import "./globals.css";
 
 export const metadata = {
@@ -14,7 +15,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body className={pixel.className}>
-        <Window>{children}</Window>
+        <WindowManagerProvider>
+          <Window>{children}</Window>
+        </WindowManagerProvider>
       </body>
     </html>
   );

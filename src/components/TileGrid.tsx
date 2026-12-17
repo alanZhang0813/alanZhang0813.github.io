@@ -1,15 +1,32 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { FileTile } from "./FileTile";
+import { DropdownMenu } from "./DropdownMenu";
+import { useWindowManager } from "./WindowManager";
 import type { File } from "../types/File";
 
-export const TileGrid = ({
-  items,
-}: {
-  items: { name: string; type: File["type"] | "folder"; href: string }[];
-}) => {
+type Item = { name: string; type: File["type"] | "folder"; href: string };
+
+export const TileGrid = ({ items }: { items: Item[] }) => {
+  const router = useRouter();
+  const { openWindow } = useWindowManager();
   const [selectedName, setSelectedName] = useState<string | null>(null);
+  const [menu, setMenu] = useState<{ x: number; y: number; item: Item } | null>(
+    null,
+  );
+  const closeMenu = useCallback(() => setMenu(null), []);
+
+  // PDFs and external links aren't pages in this app, so skip the Next router.
+  const openItem = (item: Item) => {
+    if (item.type === "pdf" || item.type === "link") {
+      window.open(item.href, "_blank", "noopener");
+    } else {
+      router.push(item.href);
+    }
+  };
+
   useEffect(() => {
     const handleGlobalClick = (e: MouseEvent) => {
       if (!(e.target as Element).closest("[data-tile]")) {
@@ -33,8 +50,24 @@ export const TileGrid = ({
           href={item.href}
           selected={selectedName === item.name}
           onSelect={() => setSelectedName(item.name)}
+          onOpen={() => openItem(item)}
+          onOpenMenu={(x, y) => setMenu({ x, y, item })}
         />
       ))}
+      {menu && (
+        <DropdownMenu
+          x={menu.x}
+          y={menu.y}
+          onClose={closeMenu}
+          items={[
+            { label: "Open", onClick: () => openItem(menu.item) },
+            {
+              label: "Open in new window",
+              onClick: () => openWindow(menu.item.name, menu.item.href),
+            },
+          ]}
+        />
+      )}
     </div>
   );
 };

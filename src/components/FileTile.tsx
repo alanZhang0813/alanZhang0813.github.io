@@ -6,12 +6,13 @@ import type { Folder } from "../types/Folder";
 import { icons } from "../lib/icons";
 import { PixelIcon } from "./PixelIcon";
 import styles from "./FileTile.module.css";
-import { useRouter } from "next/navigation";
 
 type FileTileProps = Pick<File | Folder, "name" | "type"> & {
   href: string;
   selected: boolean;
   onSelect: () => void;
+  onOpen: () => void;
+  onOpenMenu: (x: number, y: number) => void;
 };
 
 export const FileTile = ({
@@ -20,17 +21,9 @@ export const FileTile = ({
   href,
   selected,
   onSelect,
+  onOpen,
+  onOpenMenu,
 }: FileTileProps) => {
-  const router = useRouter();
-
-  const onDoubleClick = () => {
-    if (type === "pdf" || type === "link") {
-      window.open(href, "_blank", "noopener");
-    } else {
-      router.push(href);
-    }
-  };
-
   return (
     <Link
       className={selected ? `${styles.tile} ${styles.selected}` : styles.tile}
@@ -51,7 +44,12 @@ export const FileTile = ({
         e.stopPropagation();
         onSelect();
       }}
-      onDoubleClick={onDoubleClick}
+      onDoubleClick={onOpen}
+      onContextMenu={(e) => {
+        e.preventDefault();
+        onSelect();
+        onOpenMenu(e.clientX, e.clientY);
+      }}
     >
       <PixelIcon rows={icons[type] ?? icons.text} />
       <span style={{ fontSize: "10px", whiteSpace: "nowrap" }}>{name}</span>
