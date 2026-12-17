@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import styles from "./DropdownMenu.module.css";
 
 export type MenuItem = { label: string; onClick: () => void };
 
@@ -53,19 +54,7 @@ export const DropdownMenu = ({ x, y, items, onClose }: DropdownMenuProps) => {
               item.onClick();
               onClose();
             }}
-            style={{
-              display: "block",
-              width: "100%",
-              padding: "6px 10px",
-              font: "inherit",
-              fontSize: "10px",
-              color: "inherit",
-              textAlign: "left",
-              whiteSpace: "nowrap",
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-            }}
+            className={styles.item}
           >
             {item.label}
           </button>

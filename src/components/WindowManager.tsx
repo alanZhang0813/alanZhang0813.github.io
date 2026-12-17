@@ -22,16 +22,16 @@ const WindowManagerContext = createContext<WindowManagerValue | null>(null);
 export const useWindowManager = () => {
   const value = useContext(WindowManagerContext);
   if (!value) {
-    throw new Error("useWindowManager must be used inside WindowManagerProvider");
+    throw new Error(
+      "useWindowManager must be used inside WindowManagerProvider",
+    );
   }
   return value;
 };
 
 // Where a new window appears, given how many are already open.
 function cascadePosition(openCount: number): { x: number; y: number } {
-  // TODO(human): offset each new window so they don't stack exactly on top
-  // of each other. This placeholder puts every window in the same spot.
-  return { x: 60, y: 60 };
+  return { x: 60 + openCount * 20, y: 60 + openCount * 20 };
 }
 
 export const WindowManagerProvider = ({
