@@ -48,7 +48,16 @@ export const WindowManagerProvider = ({
     const n = ++counter.current;
     setWindows((prev) => [
       ...prev,
-      { id: n, title, href, ...cascadePosition(prev.length), z: n },
+      {
+        id: n,
+        title,
+        href,
+        ...cascadePosition(prev.length),
+        maximized: false,
+        w: 480,
+        h: 360,
+        z: n,
+      },
     ]);
   }, []);
 
@@ -59,6 +68,20 @@ export const WindowManagerProvider = ({
   const focusWindow = useCallback((id: number) => {
     const z = ++counter.current;
     setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, z } : w)));
+  }, []);
+
+  const moveWindow = useCallback((id: number, x: number, y: number) => {
+    setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, x, y } : w)));
+  }, []);
+
+  const toggleMaximize = useCallback((id: number) => {
+    setWindows((prev) =>
+      prev.map((w) => (w.id === id ? { ...w, maximized: !w.maximized } : w)),
+    );
+  }, []);
+
+  const resizeWindow = useCallback((id: number, w: number, h: number) => {
+    setWindows((prev) => prev.map((win) => (win.id === id ? { ...win, w, h } : win)));
   }, []);
 
   const value = useMemo(
@@ -75,6 +98,9 @@ export const WindowManagerProvider = ({
           window={w}
           onClose={() => closeWindow(w.id)}
           onFocus={() => focusWindow(w.id)}
+          onMove={(x, y) => moveWindow(w.id, x, y)}
+          onResize={(width, height) => resizeWindow(w.id, width, height)}
+          onToggleMaximize={() => toggleMaximize(w.id)}
         />
       ))}
     </WindowManagerContext.Provider>

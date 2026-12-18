@@ -27,6 +27,16 @@ export const TileGrid = ({ items }: { items: Item[] }) => {
     }
   };
 
+  // PDFs and external links can't be shown reliably in a floating window
+  // (external sites usually refuse to load in an iframe), so use a new tab.
+  const openInWindow = (item: Item) => {
+    if (item.type === "pdf" || item.type === "link") {
+      openItem(item);
+    } else {
+      openWindow(item.name, item.href);
+    }
+  };
+
   useEffect(() => {
     const handleGlobalClick = (e: MouseEvent) => {
       if (!(e.target as Element).closest("[data-tile]")) {
@@ -63,7 +73,7 @@ export const TileGrid = ({ items }: { items: Item[] }) => {
             { label: "Open", onClick: () => openItem(menu.item) },
             {
               label: "Open in new window",
-              onClick: () => openWindow(menu.item.name, menu.item.href),
+              onClick: () => openInWindow(menu.item),
             },
           ]}
         />
