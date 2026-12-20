@@ -13,6 +13,25 @@ import type { Folder } from "../../types/Folder";
 
 export const dynamicParams = false;
 
+const Paragraphs = ({ text }: { text: string }) => (
+  <>
+    {text
+      .trim()
+      .split(/\n\s*\n/)
+      .filter(Boolean)
+      .map((paragraph, paragraphIndex) => (
+        <p key={paragraphIndex}>
+          {paragraph.split("\n").map((line, lineIndex, lines) => (
+            <span key={lineIndex}>
+              {line}
+              {lineIndex < lines.length - 1 && <br />}
+            </span>
+          ))}
+        </p>
+      ))}
+  </>
+);
+
 export function generateStaticParams() {
   const rootParams = root.children
     .filter((item) => item.type === "folder" || item.type === "text" || item.type === "image")
@@ -65,7 +84,7 @@ export default async function CatchAllPage({
           <BackLink />
           <h1>{file.name}</h1>
           {file.type === "text" ? (
-            <p>{file.body}</p>
+            <Paragraphs text={file.body} />
           ) : file.type === "image" ? (
             <img src={file.url} alt={file.name} />
           ) : (
@@ -87,7 +106,7 @@ export default async function CatchAllPage({
           <BackLink />
           <h1>{file.name}</h1>
           {file.type === "text" ? (
-            <p>{file.body}</p>
+            <Paragraphs text={file.body} />
           ) : file.type === "image" ? (
             <img src={file.url} alt={file.name} />
           ) : (
