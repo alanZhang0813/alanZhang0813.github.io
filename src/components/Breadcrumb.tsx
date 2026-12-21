@@ -37,9 +37,9 @@ export const Breadcrumb = ({
   return (
     <nav aria-label="Breadcrumb">
       {segments.length === 0 ? (
-        <span aria-current="page">{"C:\\ALAN"}</span>
+        <span aria-current="page">{"C:\\ALAN-ZHANG"}</span>
       ) : (
-        crumb("/", "C:\\ALAN")
+        crumb("/", "C:\\ALAN-ZHANG")
       )}
       {segments.map((segment, i) => {
         // Each crumb links to the URL prefix up to and including itself.
@@ -49,7 +49,11 @@ export const Breadcrumb = ({
         return (
           <span key={href}>
             {"\\"}
-            {isLast ? <span aria-current="page">{label}</span> : crumb(href, label)}
+            {isLast ? (
+              <span aria-current="page">{label}</span>
+            ) : (
+              crumb(href, label)
+            )}
           </span>
         );
       })}
