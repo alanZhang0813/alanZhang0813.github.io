@@ -45,6 +45,9 @@ const linkIcon = (url: string) => {
   if (url.includes("chess.com")) {
     return { label: "Chess.com", src: "/icons/chess.svg" };
   }
+  if (url.includes("letterboxd.com")) {
+    return { label: "Letterboxd", src: "/icons/letterboxd.svg" };
+  }
   return { label: "External link", src: "/icons/external.svg" };
 };
 
