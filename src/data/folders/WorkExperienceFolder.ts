@@ -1,8 +1,8 @@
 import type { Folder } from "../../types/Folder";
-import { QCi } from "../files/QCi";
-import { UKG } from "../files/UKG";
-import { FactSet } from "../files/FactSet";
-import { SaintGobain } from "../files/SaintGobain";
+import { QCi } from "../files/work_experience/QCi";
+import { UKG } from "../files/work_experience/UKG";
+import { FactSet } from "../files/work_experience/FactSet";
+import { SaintGobain } from "../files/work_experience/SaintGobain";
 
 export const WorkExperienceFolder: Folder = {
   name: "Work Experience",

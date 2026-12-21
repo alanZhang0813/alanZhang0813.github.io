@@ -1,6 +1,6 @@
 import type { Folder } from "../../types/Folder";
-import { Chess } from "../files/Chess";
-import { Movies } from "../files/Movies";
+import { Chess } from "../files/hobbies/Chess";
+import { Movies } from "../files/hobbies/Movies";
 
 export const HobbiesFolder: Folder = {
   name: "Hobbies",
