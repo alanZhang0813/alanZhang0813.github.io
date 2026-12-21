@@ -1,4 +1,4 @@
-import type { TextFile } from "../../types/File";
+import type { TextFile } from "../../../types/File";
 
 export const Northeastern: TextFile = {
   name: "Northeastern",
