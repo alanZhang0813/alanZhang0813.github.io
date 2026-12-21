@@ -5,7 +5,7 @@ import { WindowManagerProvider } from "../components/WindowManager";
 import "./globals.css";
 
 export const metadata = {
-  title: "C:\\ALAN",
+  title: "C:\\ALAN-ZHANG",
   description: "Alan Zhang's site",
 };
 
