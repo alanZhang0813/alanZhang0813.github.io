@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -44,7 +45,7 @@ export const WindowManagerProvider = ({
   // newest or most recently focused window always has the highest z.
   const counter = useRef(0);
 
-  const openWindow = useCallback((title: string, href: string) => {
+  const openWindowInThisDocument = useCallback((title: string, href: string) => {
     const n = ++counter.current;
     setWindows((prev) => [
       ...prev,
@@ -60,6 +61,54 @@ export const WindowManagerProvider = ({
       },
     ]);
   }, []);
+
+  const openWindow = useCallback(
+    (title: string, href: string) => {
+      if (window.self !== window.top) {
+        window.parent.postMessage(
+          { type: "open-window", title, href },
+          window.location.origin,
+        );
+        return;
+      }
+      openWindowInThisDocument(title, href);
+    },
+    [openWindowInThisDocument],
+  );
+
+  useEffect(() => {
+    if (window.self !== window.top) {
+      const forwardMessage = (event: MessageEvent) => {
+        if (event.origin !== window.location.origin) return;
+        if (event.data?.type !== "open-window") return;
+        if (
+          typeof event.data.title !== "string" ||
+          typeof event.data.href !== "string"
+        ) {
+          return;
+        }
+        window.parent.postMessage(event.data, window.location.origin);
+      };
+
+      window.addEventListener("message", forwardMessage);
+      return () => window.removeEventListener("message", forwardMessage);
+    }
+
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data?.type !== "open-window") return;
+      if (
+        typeof event.data.title !== "string" ||
+        typeof event.data.href !== "string"
+      ) {
+        return;
+      }
+      openWindowInThisDocument(event.data.title, event.data.href);
+    };
+
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [openWindowInThisDocument]);
 
   const closeWindow = useCallback((id: number) => {
     setWindows((prev) => prev.filter((w) => w.id !== id));
