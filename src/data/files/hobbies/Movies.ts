@@ -17,6 +17,6 @@ export const Movies: TextFile = {
 
   My Letterboxd:
   
-  https://letterboxd.com/erlang_zhang/
+  https://letterboxd.com/erlang_zhang
   `,
 };

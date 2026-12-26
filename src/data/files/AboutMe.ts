@@ -11,5 +11,5 @@ export const AboutMe: TextFile = {
 
   My Links:
 
-  https://www.linkedin.com/in/alanlzhang mailto:alanzhang3434@gmail.com https://github.com/alanZhang0813 https://www.chess.com/member/alanzhang`,
+  https://www.linkedin.com/in/alanlzhang mailto:alanzhang3434@gmail.com https://github.com/alanZhang0813 https://www.chess.com/member/alanzhang https://letterboxd.com/erlang_zhang`,
 };
